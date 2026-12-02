@@ -1,0 +1,188 @@
+"use client";
+
+import { useState } from "react";
+import { Mail, Phone, MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Container } from "@/components/ui/container";
+import { Button } from "@/components/ui/button";
+
+export function CTASection() {
+  const [submitted, setSubmitted] = useState(false);
+  const [selectedProductType, setSelectedProductType] = useState("Cutting Wheels");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <section id="contact" className="relative overflow-hidden bg-primary py-16 sm:py-20 lg:py-24 text-white scroll-mt-16">
+      {/* Background industrial patterns */}
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-accent/15 blur-3xl pointer-events-none" />
+
+      <Container size="wide" className="relative z-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Left Column: Heading, description, and configurable contact channels */}
+          <div className="lg:col-span-7">
+            <span className="inline-block rounded-md bg-accent/20 border border-accent/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-light">
+              Direct Product Enquiry
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Looking for the Right Abrasive Solution?
+            </h2>
+
+            <p className="mt-4 max-w-xl text-base text-slate-200 sm:text-lg leading-relaxed">
+              Connect with our team to find the right product for your application.
+              Whether you need bulk cutting wheels, specialized flap discs, or technical
+              material recommendations, our team is ready to assist.
+            </p>
+
+            {/* Configurable Contact Channels */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="flex items-center gap-3.5 rounded-lg border border-white/15 bg-white/5 p-4 backdrop-blur-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-sm">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Phone Enquiry
+                  </h4>
+                  <p className="text-sm font-semibold text-white mt-0.5">
+                    Direct Sales Line (Configurable)
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 rounded-lg border border-white/15 bg-white/5 p-4 backdrop-blur-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                  <MessageSquare className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    WhatsApp Support
+                  </h4>
+                  <p className="text-sm font-semibold text-white mt-0.5">
+                    B2B Chat Channel (Configurable)
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 rounded-lg border border-white/15 bg-white/5 p-4 backdrop-blur-sm sm:col-span-2">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Email Inquiries
+                  </h4>
+                  <p className="text-sm font-semibold text-white mt-0.5">
+                    info@nmindustries.com (Configurable Contact Email)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Quick Enquiry Form Box */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-white/15 bg-white p-6 text-foreground shadow-2xl sm:p-8">
+              <div className="border-b border-border-light pb-4">
+                <h3 className="text-xl font-bold text-primary">Request an Enquiry</h3>
+                <p className="mt-1 text-xs text-text-secondary">
+                  Fill in your details and product requirement.
+                </p>
+              </div>
+
+              {submitted ? (
+                <div className="py-8 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600">
+                    <CheckCircle2 className="h-8 w-8" />
+                  </div>
+                  <h4 className="mt-4 text-lg font-bold text-foreground">Enquiry Received</h4>
+                  <p className="mt-2 text-sm text-text-secondary">
+                    Thank you for reaching out to NM Industries. Our team will review your requirement and respond promptly.
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-6"
+                    onClick={() => setSubmitted(false)}
+                  >
+                    Submit Another Enquiry
+                  </Button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Your Name / Company
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Workshop Manager / Apex Fab"
+                      className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Email or Phone Contact
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. name@company.com or phone"
+                      className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Product Category of Interest
+                    </label>
+                    <select
+                      value={selectedProductType}
+                      onChange={(e) => setSelectedProductType(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                    >
+                      <option value="Cutting Wheels">Cutting Wheels (Dura-Kut)</option>
+                      <option value="Grinding Wheels">Grinding Wheels (PreAb)</option>
+                      <option value="Flap Discs">Flap Discs (Dura-Shine)</option>
+                      <option value="Polishing Products">Polishing & Conditioning Products</option>
+                      <option value="Non-Woven Abrasives">Non-Woven Abrasives</option>
+                      <option value="Sanding Discs">Sanding Discs</option>
+                      <option value="Specialised Abrasives">Specialised Industrial Abrasives</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Application or Size Requirements
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="Specify sizes, metal workpiece types, or quantities needed..."
+                      className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex flex-col gap-2">
+                    <Button type="submit" variant="accent" size="lg" className="w-full font-bold">
+                      <span>Request an Enquiry</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                    <p className="text-center text-xs text-text-muted">
+                      Direct B2B enquiry — No automated marketing.
+                    </p>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
