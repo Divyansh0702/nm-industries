@@ -25,7 +25,7 @@ export const brandFamilies: BrandInfo[] = [
       "INOX Cutting Wheels",
       "Stationary Chopsaw Discs",
     ],
-    heroImage: "/images/category-cutting-wheels.jpg",
+    heroImage: "/images/Cutting%20Wheels/durakut_plus_super_thin_cutting_wheels_type41.png",
     accentColor: "#c8102e",
     categories: [
       {
@@ -81,7 +81,7 @@ export const brandFamilies: BrandInfo[] = [
       "Surface Conditioning Discs",
       "Polishing & Finishing Bobs",
     ],
-    heroImage: "/images/category-flap-discs.jpg",
+    heroImage: "/images/Polishing%20Products/durashine_non_woven_polishing_wheels.png",
     accentColor: "#0f1f3d",
     categories: [
       {
@@ -152,7 +152,7 @@ export const brandFamilies: BrandInfo[] = [
       "Bonded Abrasive Grinding Products",
       "Specialised Heavy Grinding Tools",
     ],
-    heroImage: "/images/category-grinding-wheels.jpg",
+    heroImage: "/images/Grinding%20Wheels/preab_disc_grinding_wheels.png",
     accentColor: "#1a3366",
     categories: [
       {
