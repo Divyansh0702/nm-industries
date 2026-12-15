@@ -45,7 +45,7 @@ export function Footer() {
               <div className="mt-6 space-y-2.5 text-xs text-slate-300">
                 <div className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 text-accent-light shrink-0" />
-                  <span>Email: nmindustriessales@gmail.com, vinayak.nm.industries.@gmail.com</span>
+                  <span>Email: nmindustriessales@gmail.com, vinayak.nm.industries@gmail.com</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-accent-light shrink-0" />

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Mail, Phone, MessageSquare, MapPin, ArrowRight, CheckCircle2, Tag } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { submitEnquiry } from "@/lib/submit-enquiry";
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
@@ -24,10 +25,39 @@ function ContactFormInner() {
   const [selectedCategory, setSelectedCategory] = useState("Cutting Wheels");
   const [message, setMessage] = useState(initialMessage);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [formOpenedAt] = useState(() => Date.now());
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError("");
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await submitEnquiry({
+        customerName: String(formData.get("customerName") || ""),
+        customerEmail: String(formData.get("customerEmail") || ""),
+        phoneNumber: String(formData.get("phoneNumber") || ""),
+        productName: productName || String(formData.get("productName") || ""),
+        subject: `New Product Enquiry - ${selectedCategory}`,
+        message: String(formData.get("message") || ""),
+        companyName: String(formData.get("companyName") || ""),
+        category: selectedCategory,
+        website: String(formData.get("website") || ""),
+        submittedAt: formOpenedAt,
+        submissionId: crypto.randomUUID(),
+      });
+      setSubmitted(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Unable to send your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -86,6 +116,14 @@ function ContactFormInner() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
@@ -93,6 +131,7 @@ function ContactFormInner() {
               </label>
               <input
                 type="text"
+                name="customerName"
                 required
                 placeholder="e.g. John Doe / Workshop Manager"
                 className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
@@ -105,6 +144,7 @@ function ContactFormInner() {
               </label>
               <input
                 type="text"
+                name="companyName"
                 placeholder="e.g. Apex Metal Fabricators Ltd"
                 className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
               />
@@ -118,6 +158,7 @@ function ContactFormInner() {
               </label>
               <input
                 type="email"
+                name="customerEmail"
                 required
                 placeholder="name@company.com"
                 className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
@@ -130,6 +171,7 @@ function ContactFormInner() {
               </label>
               <input
                 type="tel"
+                name="phoneNumber"
                 required
                 placeholder="e.g. +91 98765 43210"
                 className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
@@ -164,6 +206,7 @@ function ContactFormInner() {
               </label>
               <input
                 type="text"
+                name="productName"
                 value={productName}
                 onChange={(e) => setProductName(e.target.value)}
                 className="mt-1.5 w-full rounded-md border border-border bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
@@ -177,6 +220,7 @@ function ContactFormInner() {
             </label>
             <textarea
               rows={4}
+              name="message"
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -186,8 +230,13 @@ function ContactFormInner() {
           </div>
 
           <div className="pt-2">
-            <Button type="submit" variant="accent" size="lg" className="w-full font-bold shadow-md">
-              <span>Submit B2B Enquiry</span>
+            {error && (
+              <p role="alert" className="mb-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+            <Button type="submit" disabled={submitting} variant="accent" size="lg" className="w-full font-bold shadow-md">
+              <span>{submitting ? "Sending..." : "Submit B2B Enquiry"}</span>
               <ArrowRight className="h-4 w-4" />
             </Button>
             <p className="mt-3 text-center text-xs text-text-muted">
@@ -310,7 +359,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <a
-                    href="mailto:vinayak.nm.industries.@gmail.com,nmindustriessales@gmail.com"
+                    href="mailto:vinayak.nm.industries@gmail.com,nmindustriessales@gmail.com"
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white! shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <Mail className="h-4 w-4" />

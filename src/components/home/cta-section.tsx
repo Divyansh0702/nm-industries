@@ -4,14 +4,42 @@ import { useState } from "react";
 import { Mail, Phone, MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { submitEnquiry } from "@/lib/submit-enquiry";
 
 export function CTASection() {
   const [submitted, setSubmitted] = useState(false);
   const [selectedProductType, setSelectedProductType] = useState("Cutting Wheels");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [formOpenedAt] = useState(() => Date.now());
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError("");
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      await submitEnquiry({
+        customerName: String(formData.get("customerName") || ""),
+        customerEmail: String(formData.get("customerEmail") || ""),
+        phoneNumber: String(formData.get("phoneNumber") || ""),
+        productName: selectedProductType,
+        subject: `New Product Enquiry - ${selectedProductType}`,
+        message: String(formData.get("message") || ""),
+        category: selectedProductType,
+        website: String(formData.get("website") || ""),
+        submittedAt: formOpenedAt,
+        submissionId: crypto.randomUUID(),
+      });
+      setSubmitted(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Unable to send your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,10 +113,10 @@ export function CTASection() {
                     Email Inquiries
                   </h4>
                   <a
-                    href="mailto:vinayak.nm.industries.@gmail.com,nmindustriessales@gmail.com"
+                    href="mailto:vinayak.nm.industries@gmail.com,nmindustriessales@gmail.com"
                     className="mt-0.5 block text-sm font-semibold text-white! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    vinayak.nm.industries.@gmail.com, nmindustriessales@gmail.com
+                    vinayak.nm.industries@gmail.com, nmindustriessales@gmail.com
                   </a>
                 </div>
               </div>
@@ -125,28 +153,45 @@ export function CTASection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
                       Your Name / Company
                     </label>
                     <input
                       type="text"
+                      name="customerName"
                       required
                       placeholder="e.g. Workshop Manager / Apex Fab"
                       className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
-                      Email or Phone Contact
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. name@company.com or phone"
-                      className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
-                    />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                        Email Address *
+                      </label>
+                      <input
+                        type="email"
+                        name="customerEmail"
+                        required
+                        placeholder="name@company.com"
+                        className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        name="phoneNumber"
+                        required
+                        placeholder="+91 98765 43210"
+                        className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -174,14 +219,21 @@ export function CTASection() {
                     </label>
                     <textarea
                       rows={3}
+                      name="message"
+                      required
                       placeholder="Specify sizes, metal workpiece types, or quantities needed..."
                       className="mt-1.5 w-full rounded-md border border-border px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden"
                     />
                   </div>
 
                   <div className="pt-2 flex flex-col gap-2">
-                    <Button type="submit" variant="accent" size="lg" className="w-full font-bold">
-                      <span>Request an Enquiry</span>
+                    {error && (
+                      <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                        {error}
+                      </p>
+                    )}
+                    <Button type="submit" disabled={submitting} variant="accent" size="lg" className="w-full font-bold">
+                      <span>{submitting ? "Sending..." : "Request an Enquiry"}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                     <p className="text-center text-xs text-text-muted">
