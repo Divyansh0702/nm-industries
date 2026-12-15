@@ -26,7 +26,7 @@ export function Header() {
                 NM Industries
               </span>
               <span className="text-[10px] font-bold tracking-widest uppercase text-accent">
-                Industrial Abrasives & Tools
+                Nexus Mechanism
               </span>
             </div>
           </Link>

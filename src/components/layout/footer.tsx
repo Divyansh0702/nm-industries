@@ -30,7 +30,7 @@ export function Footer() {
                     NM Industries
                   </span>
                   <span className="text-[10px] font-bold tracking-widest uppercase text-accent-light">
-                    Industrial Abrasives & Tools
+                    Nexus Mechansim
                   </span>
                 </div>
               </Link>
@@ -45,15 +45,15 @@ export function Footer() {
               <div className="mt-6 space-y-2.5 text-xs text-slate-300">
                 <div className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 text-accent-light shrink-0" />
-                  <span>Email: info@nmindustries.com (Configurable)</span>
+                  <span>Email: nmindustriessales@gmail.com, vinayak.nm.industries.@gmail.com</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-accent-light shrink-0" />
-                  <span>B2B Sales Desk: Wholesale Inquiries (Configurable)</span>
+                  <span>B2B Sales Desk: +91 9217513537</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MapPin className="h-4 w-4 text-accent-light shrink-0" />
-                  <span>Supply Network: Industrial Distribution (Configurable)</span>
+                  <span>Location: A 192 (Old 192), Maha Lakshmi Enclave, Kh-48/21 Gali No-4 A, Karawal Nagar, New Delhi, North East Delhi, Delhi, 110094</span>
                 </div>
               </div>
             </div>

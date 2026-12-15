@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/home/hero-section";
+import { AcknowledgementSection } from "@/components/home/acknowledgement-section";
 import { CategoriesSection } from "@/components/home/categories-section";
 import { FeaturedProductsSection } from "@/components/home/featured-products-section";
 import { BrandsSection } from "@/components/home/brands-section";
@@ -19,22 +20,25 @@ export default function HomePage() {
       {/* 1. Impactful Hero Section */}
       <HeroSection />
 
-      {/* 2. Product Categories Section */}
+      {/* 2. Special Acknowledgement */}
+      <AcknowledgementSection />
+
+      {/* 3. Product Categories Section */}
       <CategoriesSection />
 
-      {/* 3. Featured Products Showcase */}
+      {/* 4. Featured Products Showcase */}
       <FeaturedProductsSection />
 
-      {/* 4. Brand Families (Dura-Kut, Dura-Shine, PreAb) */}
+      {/* 5. Brand Families (Dura-Kut, Dura-Shine, PreAb) */}
       <BrandsSection />
 
-      {/* 5. Industries Served */}
+      {/* 6. Industries Served */}
       <IndustriesSection />
 
-      {/* 6. Why Choose NM Industries */}
+      {/* 7. Why Choose NM Industries */}
       <WhyChooseSection />
 
-      {/* 7. Conversion & Direct Enquiry CTA */}
+      {/* 8. Conversion & Direct Enquiry CTA */}
       <CTASection />
     </div>
   );

@@ -48,9 +48,12 @@ export function CTASection() {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Phone Enquiry
                   </h4>
-                  <p className="text-sm font-semibold text-white mt-0.5">
-                    Direct Sales Line (Configurable)
-                  </p>
+                  <a
+                    href="tel:+919217513537"
+                    className="mt-0.5 block text-sm font-semibold text-accent-light! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
+                  >
+                    Call Us
+                  </a>
                 </div>
               </div>
 
@@ -62,9 +65,14 @@ export function CTASection() {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     WhatsApp Support
                   </h4>
-                  <p className="text-sm font-semibold text-white mt-0.5">
-                    B2B Chat Channel (Configurable)
-                  </p>
+                  <a
+                    href="https://wa.me/919217513537"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-sm font-semibold text-emerald-400! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                  >
+                    Chat on WhatsApp
+                  </a>
                 </div>
               </div>
 
@@ -76,9 +84,12 @@ export function CTASection() {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Email Inquiries
                   </h4>
-                  <p className="text-sm font-semibold text-white mt-0.5">
-                    info@nmindustries.com (Configurable Contact Email)
-                  </p>
+                  <a
+                    href="mailto:vinayak.nm.industries.@gmail.com,nmindustriessales@gmail.com"
+                    className="mt-0.5 block text-sm font-semibold text-white! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    vinayak.nm.industries.@gmail.com, nmindustriessales@gmail.com
+                  </a>
                 </div>
               </div>
             </div>

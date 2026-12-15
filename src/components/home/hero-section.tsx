@@ -23,15 +23,14 @@ export function HeroSection() {
 
             {/* Main Headline — High Contrast White Text */}
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.12]">
-              Precision Abrasives. <br />
-              <span className="text-white/95">Performance That Lasts.</span>
+              Driven by Experience. <br />
+              <span className="text-white/95">Powered by Innovation.</span> < br />
+              <span className="text-white/95">Committed to Excellence in Abrasives.</span>
             </h1>
 
             {/* Supporting Text — Slate-200 for clean high-contrast readability */}
             <p className="mt-6 max-w-2xl text-base text-slate-200 sm:text-lg leading-relaxed font-normal">
-              Reliable abrasive solutions for cutting, grinding, polishing, and
-              surface finishing across industrial applications. Engineered for
-              maximum stock removal, thermal stability, and operator safety.
+              Building trust. Delivering performance. Shaping the future of abrasives.
             </p>
 
             {/* Action CTAs */}

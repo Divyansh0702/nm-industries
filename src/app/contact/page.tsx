@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, Phone, MessageSquare, MapPin, ArrowRight, CheckCircle2, Tag } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -12,23 +12,18 @@ function ContactFormInner() {
   const brandParam = searchParams.get("brand") || "";
   const categoryParam = searchParams.get("category") || "";
 
+  const initialMessage = productParam
+    ? `I would like to enquire about availability, technical specifications, and quotation for ${productParam}.`
+    : brandParam
+      ? `I am interested in products from the ${brandParam} range.`
+      : categoryParam
+        ? `I would like to enquire about products in the ${categoryParam} category.`
+        : "";
+
   const [productName, setProductName] = useState(productParam);
   const [selectedCategory, setSelectedCategory] = useState("Cutting Wheels");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMessage);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (productParam) {
-      setProductName(productParam);
-      setMessage(
-        `I would like to enquire about availability, technical specifications, and quotation for ${productParam}.`
-      );
-    } else if (brandParam) {
-      setMessage(`I am interested in products from the ${brandParam} range.`);
-    } else if (categoryParam) {
-      setMessage(`I would like to enquire about products in the ${categoryParam} category.`);
-    }
-  }, [productParam, brandParam, categoryParam]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +31,7 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/20 bg-white p-6 sm:p-10 text-foreground shadow-2xl">
+    <div className="flex-1 rounded-2xl border border-white/20 bg-white p-6 sm:p-10 text-foreground shadow-2xl">
       <div className="border-b border-border-light pb-5">
         <h2 className="text-2xl font-extrabold text-primary">
           Product Enquiry & Quotation Request
@@ -234,7 +229,7 @@ export default function ContactPage() {
       {/* Main Content: Info & Form */}
       <section className="py-16 sm:py-20 bg-background-alt">
         <Container size="wide">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-stretch">
             {/* Left Column: Direct Contact Info Channels */}
             <div className="lg:col-span-5 space-y-6">
               <div>
@@ -252,78 +247,106 @@ export default function ContactPage() {
 
               {/* Channels Grid */}
               <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-xs">
-                    <Phone className="h-5 w-5" />
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-xs">
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                        Phone Enquiry
+                      </h3>
+                      <p className="mt-1 text-xs text-text-secondary">
+                        Always Available for Technical Support
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      Phone Enquiry
-                    </h3>
-                    <p className="text-sm font-bold text-foreground mt-0.5">
-                      Direct Sales Line (Configurable)
-                    </p>
-                    <p className="text-xs text-text-secondary mt-1">
-                      Monday to Saturday, 9:00 AM – 6:00 PM
-                    </p>
-                  </div>
+                  <a
+                    href="tel:+919217513537"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-white! shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-light hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call Us
+                  </a>
                 </div>
 
-                <div className="flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-xs">
-                    <MessageSquare className="h-5 w-5" />
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+                      <MessageSquare className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                        WhatsApp Enquiry
+                      </h3>
+                      <p className="mt-1 text-xs text-text-secondary">
+                        Instant Product Support
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      WhatsApp Channel
-                    </h3>
-                    <p className="text-sm font-bold text-foreground mt-0.5">
-                      Instant Product Support (Configurable)
-                    </p>
-                    <p className="text-xs text-text-secondary mt-1">
-                      Fast mobile quotations and spec sheets
-                    </p>
-                  </div>
+                  <a
+                    href="https://wa.me/919217513537"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white! shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Chat with Us
+                  </a>
                 </div>
 
-                <div className="flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-xs">
-                    <Mail className="h-5 w-5" />
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-xs">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                        Email Inquiries
+                      </h3>
+                      <p className="mt-1 text-xs text-text-secondary">
+                        Direct response within 24 business hours
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      Email Inquiries
-                    </h3>
-                    <p className="text-sm font-bold text-foreground mt-0.5">
-                      info@nmindustries.com (Configurable)
-                    </p>
-                    <p className="text-xs text-text-secondary mt-1">
-                      Direct response within 24 business hours
-                    </p>
-                  </div>
+                  <a
+                    href="mailto:vinayak.nm.industries.@gmail.com,nmindustriessales@gmail.com"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white! shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Mail Us
+                  </a>
                 </div>
 
-                <div className="flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <MapPin className="h-5 w-5" />
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-xs">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-400 text-primary">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                        Industrial Supply
+                      </h3>
+                      <p className="mt-1 text-xs text-text-secondary">
+                        Come visit us!
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      Industrial Supply
-                    </h3>
-                    <p className="text-sm font-bold text-foreground mt-0.5">
-                      Industrial Distribution Network (Configurable)
-                    </p>
-                    <p className="text-xs text-text-secondary mt-1">
-                      Supplying fabrication workshops & manufacturing plants
-                    </p>
-                  </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=A%20192%20(Old%20192)%2C%20Maha%20Lakshmi%20Enclave%2C%20Kh-48%2F21%20Gali%20No-4%20A%2C%20Karawal%20Nagar%2C%20New%20Delhi%2C%20North%20East%20Delhi%2C%20Delhi%2C%20110094"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border bg-blue-400 px-4 py-2 text-sm font-bold text-primary text-white! shadow-xs transition-colors hover:bg-background-alt"
+                  >
+                    <MapPin className="h-4 w-4" />
+                    View on Google Maps
+                  </a>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Form Wrapped in Suspense */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 lg:flex">
               <Suspense
                 fallback={
                   <div className="rounded-2xl border border-border bg-white p-12 text-center text-sm font-semibold text-text-muted">
