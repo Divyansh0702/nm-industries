@@ -50,7 +50,13 @@ export function ProductCatalogueView({
     return initialProducts
       .filter((product) => {
         // Category filter
-        if (selectedCategory && product.categorySlug !== selectedCategory) {
+        if (
+          selectedCategory &&
+          product.categorySlug !== selectedCategory &&
+          !product.categories?.some(
+            (category) => category.slug === selectedCategory
+          )
+        ) {
           return false;
         }
 
@@ -67,7 +73,10 @@ export function ProductCatalogueView({
           const q = searchQuery.toLowerCase().trim();
           const matchName = product.name.toLowerCase().includes(q);
           const matchBrand = product.brand.toLowerCase().includes(q);
-          const matchCategory = product.category.toLowerCase().includes(q);
+          const matchCategory = [
+            product.category,
+            ...(product.categories?.map((category) => category.name) || []),
+          ].some((category) => category.toLowerCase().includes(q));
           const matchDesc = product.description.toLowerCase().includes(q);
           const matchType = (product.productType || "").toLowerCase().includes(q);
           const matchApps = (product.applications || []).some((app) =>

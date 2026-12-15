@@ -62,7 +62,10 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
           {/* Content */}
           <div className="p-5">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-text-muted">
-              <span>{product.category}</span>
+              <span>
+                {product.categories?.map((category) => category.name).join(", ") ||
+                  product.category}
+              </span>
               {product.productType && (
                 <span className="text-[11px] font-semibold text-primary/80 lowercase first-letter:uppercase">
                   {product.productType}

@@ -55,7 +55,8 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
-            {product.category}
+            {product.categories?.map((category) => category.name).join(", ") ||
+              product.category}
           </span>
           <h3 className="mt-1 text-base font-bold text-foreground group-hover:text-primary transition-colors">
             {product.name}

@@ -1,15 +1,13 @@
 import type { ProductCategory } from "@/types";
 
 /**
- * 8 Core Product Categories for NM Industries Catalogue:
+ * 6 Core Product Categories for NM Industries Catalogue:
  * 1. Cutting Wheels
  * 2. Grinding Wheels
  * 3. Flap Discs
  * 4. Polishing Products
  * 5. Non-Woven Abrasives
- * 6. Sanding Discs
- * 7. Surface Conditioning Products
- * 8. Specialised Abrasives
+ * 6. Surface Conditioning Products
  */
 export const productCategories: ProductCategory[] = [
   {
@@ -71,26 +69,6 @@ export const productCategories: ProductCategory[] = [
     image: "/images/category-non-woven-abrasives.jpg",
     itemCount: "2 Products",
     featured: true,
-  },
-  {
-    id: "sanding-discs",
-    name: "Sanding Discs",
-    slug: "sanding-discs",
-    description:
-      "Heavy resin-fiber discs and hook-and-loop sanding abrasive discs for rapid paint stripping, weld leveling, and uniform surface preparation.",
-    image: "/images/category-sanding-discs.jpg",
-    itemCount: "2 Products",
-    featured: true,
-  },
-  {
-    id: "specialised-abrasives",
-    name: "Specialised Abrasives",
-    slug: "specialised-abrasives",
-    description:
-      "Vitrified mounted points, tungsten carbide burrs, and tailored specialty abrasive tools for die grinding, tight contours, and complex tooling.",
-    image: "/images/category-specialised-abrasives.jpg",
-    itemCount: "2 Products",
-    featured: false,
   },
 ];
 

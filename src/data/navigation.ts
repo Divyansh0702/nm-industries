@@ -26,8 +26,6 @@ export const footerNavGroups = [
       { label: "Surface Conditioning", href: "/products/category/surface-conditioning" },
       { label: "Polishing Products", href: "/products/category/polishing-products" },
       { label: "Non-Woven Abrasives", href: "/products/category/non-woven-abrasives" },
-      { label: "Sanding Discs", href: "/products/category/sanding-discs" },
-      { label: "Specialised Abrasives", href: "/products/category/specialised-abrasives" },
     ],
   },
   {

@@ -49,6 +49,12 @@ export interface ProductVariant {
   price?: number;
 }
 
+/** A product's category association */
+export interface ProductCategoryReference {
+  name: string;
+  slug: string;
+}
+
 /** Central Product model */
 export interface Product {
   id: string;
@@ -57,6 +63,7 @@ export interface Product {
   brand: "Dura-Kut" | "Dura-Shine" | "PreAb";
   category: string;
   categorySlug: string;
+  categories?: ProductCategoryReference[];
   description: string;
   shortDescription: string;
   image: string;

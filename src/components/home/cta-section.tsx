@@ -208,8 +208,6 @@ export function CTASection() {
                       <option value="Flap Discs">Flap Discs (Dura-Shine)</option>
                       <option value="Polishing Products">Polishing & Conditioning Products</option>
                       <option value="Non-Woven Abrasives">Non-Woven Abrasives</option>
-                      <option value="Sanding Discs">Sanding Discs</option>
-                      <option value="Specialised Abrasives">Specialised Industrial Abrasives</option>
                     </select>
                   </div>
 

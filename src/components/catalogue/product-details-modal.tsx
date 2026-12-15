@@ -33,7 +33,8 @@ export function ProductDetailsModal({
               {product.brand}
             </Badge>
             <span className="text-xs font-semibold text-text-muted uppercase tracking-wider">
-              {product.category}
+              {product.categories?.map((category) => category.name).join(", ") ||
+                product.category}
             </span>
           </div>
 
