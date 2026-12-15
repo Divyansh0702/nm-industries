@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
   const resendApiKey = process.env.RESEND_API_KEY;
   const enquiryEmail1 = process.env.ENQUIRY_EMAIL_1;
   const enquiryEmail2 = process.env.ENQUIRY_EMAIL_2;
-  const fromEmail = process.env.FROM_EMAIL;
+  const fromEmail = process.env.RESEND_FROM_EMAIL;
 
   if (!resendApiKey || !enquiryEmail1 || !enquiryEmail2 || !fromEmail) {
     console.error("Missing enquiry email environment variables.");
