@@ -26,17 +26,13 @@ export function ProductCatalogueView({
   categories,
   initialCategory = "",
   initialBrand = "",
-  title,
-  description,
 }: ProductCatalogueViewProps) {
-  // State
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState(initialBrand);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  // Active filters count
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedCategory) count++;
@@ -45,11 +41,9 @@ export function ProductCatalogueView({
     return count;
   }, [selectedCategory, selectedBrand, searchQuery]);
 
-  // Filtered & Sorted products calculation
   const filteredProducts = useMemo(() => {
     return initialProducts
       .filter((product) => {
-        // Category filter
         if (
           selectedCategory &&
           product.categorySlug !== selectedCategory &&
@@ -60,7 +54,6 @@ export function ProductCatalogueView({
           return false;
         }
 
-        // Brand filter
         if (
           selectedBrand &&
           product.brand.toLowerCase() !== selectedBrand.toLowerCase()
@@ -68,7 +61,6 @@ export function ProductCatalogueView({
           return false;
         }
 
-        // Search query filter (matches name, brand, category, description, productType, applications)
         if (searchQuery.trim()) {
           const q = searchQuery.toLowerCase().trim();
           const matchName = product.name.toLowerCase().includes(q);
@@ -83,7 +75,14 @@ export function ProductCatalogueView({
             app.toLowerCase().includes(q)
           );
 
-          if (!matchName && !matchBrand && !matchCategory && !matchDesc && !matchType && !matchApps) {
+          if (
+            !matchName &&
+            !matchBrand &&
+            !matchCategory &&
+            !matchDesc &&
+            !matchType &&
+            !matchApps
+          ) {
             return false;
           }
         }
@@ -97,14 +96,12 @@ export function ProductCatalogueView({
         if (sortBy === "name-desc") {
           return b.name.localeCompare(a.name);
         }
-        // "featured" default: featured items first, then alphabetical
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
         return a.name.localeCompare(b.name);
       });
   }, [initialProducts, selectedCategory, selectedBrand, searchQuery, sortBy]);
 
-  // Reset helper
   const handleResetFilters = () => {
     setSearchQuery("");
     setSelectedCategory("");
@@ -116,7 +113,6 @@ export function ProductCatalogueView({
     <div className="w-full">
       {/* Top Search & Filter Bar */}
       <div className="mb-8 space-y-4">
-        {/* Search Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="flex-1">
             <ProductSearchBar
@@ -127,15 +123,13 @@ export function ProductCatalogueView({
             />
           </div>
 
-          {/* Controls: Mobile Filter Toggle & Sort Select */}
           <div className="flex items-center gap-2.5 shrink-0">
-            {/* Mobile Filter Button */}
             <Button
               type="button"
               variant="outline"
               size="md"
               onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-              className="lg:hidden font-bold flex items-center gap-1.5"
+              className="h-12 lg:hidden font-bold flex items-center gap-1.5 rounded-xl"
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span>Filters</span>
@@ -146,7 +140,6 @@ export function ProductCatalogueView({
               )}
             </Button>
 
-            {/* Sorting Select */}
             <div className="relative flex items-center">
               <label htmlFor="sort-select" className="sr-only">
                 Sort products
@@ -156,20 +149,19 @@ export function ProductCatalogueView({
                   id="sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="rounded-xl border border-border bg-white px-3.5 py-3 text-xs sm:text-sm font-bold text-foreground shadow-xs appearance-none pr-9 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-hidden cursor-pointer"
+                  className="h-12 rounded-xl border border-border bg-white px-4 pr-10 text-xs sm:text-sm font-semibold text-foreground shadow-[var(--shadow-sm)] appearance-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/10 focus:outline-hidden cursor-pointer"
                 >
                   <option value="featured">Sort: Featured First</option>
                   <option value="name-asc">Sort: Name (A–Z)</option>
                   <option value="name-desc">Sort: Name (Z–A)</option>
                 </select>
-                <ArrowUpDown className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-muted pointer-events-none" />
+                <ArrowUpDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-muted" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Quick Category Navigation Pills */}
-        <div className="pt-2">
+        <div className="pt-1">
           <CatalogueCategoryBar
             categories={categories}
             selectedCategory={selectedCategory}
@@ -177,20 +169,22 @@ export function ProductCatalogueView({
           />
         </div>
 
-        {/* Active Filter Badges */}
         {activeFilterCount > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold">
-            <span className="text-text-muted">Active Filters:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+            <span className="font-mono uppercase tracking-wider text-text-muted">
+              Active Filters:
+            </span>
 
             {selectedCategory && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-primary font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/8 px-3 py-1 text-primary font-semibold">
                 Category:{" "}
                 {categories.find((c) => c.slug === selectedCategory)?.name ||
                   selectedCategory}
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("")}
-                  className="hover:text-accent ml-1"
+                  className="hover:text-accent cursor-pointer"
+                  aria-label="Remove category filter"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -198,12 +192,13 @@ export function ProductCatalogueView({
             )}
 
             {selectedBrand && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-primary font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/8 px-3 py-1 text-primary font-semibold">
                 Brand: {selectedBrand}
                 <button
                   type="button"
                   onClick={() => setSelectedBrand("")}
-                  className="hover:text-accent ml-1"
+                  className="hover:text-accent cursor-pointer"
+                  aria-label="Remove brand filter"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -211,12 +206,13 @@ export function ProductCatalogueView({
             )}
 
             {searchQuery && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-3 py-1 text-accent font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/8 px-3 py-1 text-accent font-semibold">
                 &ldquo;{searchQuery}&rdquo;
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="hover:text-accent-dark ml-1"
+                  className="hover:text-accent-dark cursor-pointer"
+                  aria-label="Clear search query"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -226,7 +222,7 @@ export function ProductCatalogueView({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="text-xs font-bold text-accent hover:underline ml-2"
+              className="text-xs font-bold text-accent hover:underline ml-1 cursor-pointer"
             >
               Clear All
             </button>
@@ -236,8 +232,7 @@ export function ProductCatalogueView({
 
       {/* Main Layout: Sidebar Filters + Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-        {/* Desktop Sidebar Filters */}
-        <aside className="hidden lg:block lg:col-span-1 sticky top-24">
+        <aside className="hidden lg:block lg:col-span-1 sticky top-28">
           <ProductFilterSidebar
             categories={categories}
             selectedCategory={selectedCategory}
@@ -249,21 +244,20 @@ export function ProductCatalogueView({
           />
         </aside>
 
-        {/* Mobile Filter Drawer */}
         {mobileFilterOpen && (
-          <div className="fixed inset-0 z-50 flex bg-black/60 backdrop-blur-xs lg:hidden animate-fade-in">
+          <div className="fixed inset-0 z-50 flex bg-primary-dark/60 backdrop-blur-xs lg:hidden animate-fade-in">
             <div className="relative ml-auto h-full w-full max-w-xs bg-white p-6 shadow-2xl overflow-y-auto animate-slide-down">
               <div className="flex items-center justify-between border-b border-border-light pb-4 mb-6">
                 <div className="flex items-center gap-2">
                   <Filter className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-extrabold text-foreground uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-foreground uppercase tracking-wider">
                     Filters
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="rounded-lg p-1 text-text-muted hover:bg-background-alt"
+                  className="rounded-xl p-1.5 text-text-muted hover:bg-background-alt cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -288,24 +282,21 @@ export function ProductCatalogueView({
           </div>
         )}
 
-        {/* Product Grid Area (3 Columns on Desktop, 2 on Tablet, 1-2 on Mobile) */}
         <main className="lg:col-span-3">
-          {/* Result Counter & Active Header */}
-          <div className="flex items-center justify-between mb-6 pb-3 border-b border-border-light">
-            <p className="text-xs sm:text-sm font-bold text-text-secondary">
+          <div className="flex items-center justify-between mb-6 pb-3.5 border-b border-border-light">
+            <p className="text-xs sm:text-sm font-semibold text-text-secondary">
               Showing{" "}
-              <span className="text-foreground font-black">
+              <span className="font-mono text-foreground font-bold">
                 {filteredProducts.length}
               </span>{" "}
               {filteredProducts.length === 1 ? "Product" : "Products"}
             </p>
 
-            <span className="text-xs text-text-muted hidden sm:inline">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted hidden sm:inline">
               Industrial B2B Catalogue
             </span>
           </div>
 
-          {/* Grid or Empty State */}
           {filteredProducts.length > 0 ? (
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 items-stretch">
               {filteredProducts.map((product) => (

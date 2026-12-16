@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 /* ============================================
    Section Heading Component
    ============================================
-   Reusable heading block with optional subtitle,
-   badge, and alignment control.
+   Modern architectural section heading with subtle
+   eyebrow pill, crisp Plus Jakarta Sans title, and lead copy.
    ============================================ */
 
 interface SectionHeadingProps {
@@ -25,21 +25,27 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-10 md:mb-14",
+        "mb-12 md:mb-16",
         align === "center" && "text-center",
         className
       )}
     >
       {badge && (
-        <span className="mb-3 inline-block rounded-md bg-accent/10 border border-accent/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+        <span className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-accent/8 border border-accent/20 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {badge}
         </span>
       )}
-      <h2 className="text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
+      <h2 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-base text-text-secondary md:text-lg mx-auto leading-relaxed">
+        <p
+          className={cn(
+            "mt-4 max-w-2xl text-base text-text-secondary md:text-lg leading-relaxed",
+            align === "center" && "mx-auto"
+          )}
+        >
           {subtitle}
         </p>
       )}

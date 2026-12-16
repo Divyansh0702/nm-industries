@@ -26,30 +26,30 @@ export const brandFamilies: BrandInfo[] = [
       "Stationary Chopsaw Discs",
     ],
     heroImage: "/images/Cutting%20Wheels/durakut_plus_super_thin_cutting_wheels_type41.png",
-    accentColor: "#c8102e",
+    accentColor: "#d91e36",
     categories: [
       {
         id: "thin-cutoff",
         title: "Thin Cut-Off Wheels",
         description:
-          "Ultra-thin (1.0mm - 1.6mm) wheels for rapid, burr-free cuts on sheet metal, thin-wall pipes, and structural tubing with minimal tool resistance.",
-        image: "/images/product-inox-cutting.jpg",
+          "Ultra-thin wheels for rapid, burr-free cuts on sheet metal, thin-wall pipes, and structural tubing with minimal tool resistance.",
+        image: "/images/Cutting%20Wheels/durakut_super_thin_cutting_wheels_type41.png",
         badge: "Ultra-Thin Fast Cut",
       },
       {
         id: "inox-cutting",
         title: "INOX Cutting Wheels",
         description:
-          "Formulated without iron, sulfur, or chlorine (< 0.1% Fe+S+Cl) to prevent rust contamination and oxidation on austenitic stainless steels.",
-        image: "/images/category-cutting-wheels.jpg",
+          "Formulated for clean stainless steel cutting to help prevent rust contamination and thermal discoloration on sensitive alloys.",
+        image: "/images/Cutting%20Wheels/durakut_plus_super_thin_cutting_wheels_type41.png",
         badge: "Contaminant-Free INOX",
       },
       {
         id: "chopsaw-discs",
         title: "Stationary Chopsaw Discs",
         description:
-          "Heavy-duty reinforced large-diameter wheels engineered for stationary chop saws cutting structural I-beams, angle iron, rebar, and thick bar stock.",
-        image: "/images/product-chopsaw.jpg",
+          "Heavy-duty reinforced wheels engineered for chop saws and depressed-center cutting on structural I-beams, angle iron, and bar stock.",
+        image: "/images/Cutting%20Wheels/durakut_plus_depressed_centre_wheel_type27.png",
         badge: "Stationary Heavy Cut",
       },
     ],
@@ -72,24 +72,24 @@ export const brandFamilies: BrandInfo[] = [
       "A comprehensive abrasive family for weld blending, deburring, scratch pattern refinement, and high-luster surface finishing across metals.",
     overview: [
       "Dura-Shine bridges the essential stages between coarse weld removal and final surface refinement. Engineered for uniform stock removal without gouging or overheating the workpiece.",
-      "The product family includes angled and flat flap discs in zirconia and ceramic grains, alongside non-woven surface conditioning discs, deburring pads, and precision felt polishing bobs.",
+      "The product family includes angled and flat flap discs in zirconia and ceramic grains, alongside non-woven surface conditioning discs, deburring pads, and precision unitized wheels.",
       "Whether achieving an architectural satin grain on stainless steel or prepping automotive panels for coating, Dura-Shine provides consistent scratch patterns and operator comfort."
     ],
     specialty: [
       "Flap Discs (Type 27 & Type 29)",
       "Zirconia & Ceramic Grain Discs",
       "Surface Conditioning Discs",
-      "Polishing & Finishing Bobs",
+      "Polishing & Finishing Wheels",
     ],
     heroImage: "/images/Polishing%20Products/durashine_non_woven_polishing_wheels.png",
-    accentColor: "#0f1f3d",
+    accentColor: "#0b172a",
     categories: [
       {
         id: "flap-discs",
         title: "Flap Discs (Type 27 & 29)",
         description:
           "Angled and flat flap disc configurations delivering aggressive stock removal, weld blending, and edge beveling in a single pass.",
-        image: "/images/product-zirconia-flap.jpg",
+        image: "/images/Flap%20Discs/durakut_gold_plastic_backing_flap_disc.png",
         badge: "Weld Blending",
       },
       {
@@ -97,7 +97,7 @@ export const brandFamilies: BrandInfo[] = [
         title: "Zirconia Abrasive Products",
         description:
           "High-pressure zirconia alumina grain discs that micro-fracture during use, ensuring continuously sharp cutting edges on carbon steel and alloys.",
-        image: "/images/category-flap-discs.jpg",
+        image: "/images/Flap%20Discs/durakut_plus_flap_disc.png",
         badge: "High-Pressure Cut",
       },
       {
@@ -105,23 +105,23 @@ export const brandFamilies: BrandInfo[] = [
         title: "Ceramic Abrasive Products",
         description:
           "Premium self-sharpening ceramic grain for cooler grinding temperatures and exceptional removal rates on tough alloys and stainless steels.",
-        image: "/images/category-sanding-discs.jpg",
+        image: "/images/Flap%20Discs/durakut_cermaic_coated_velcro_flim_disc.png",
         badge: "Cool Grinding Action",
       },
       {
         id: "surface-conditioning",
         title: "Surface Conditioning Products",
         description:
-          "Three-dimensional open-web synthetic discs for cleaning oxidation, blending scratch transitions, and producing uniform directional finishes.",
-        image: "/images/product-surface-cond.jpg",
-        badge: "Non-Gouging Web",
+          "Abrasive sheets, waterproof papers, and open-web discs for cleaning oxidation, blending scratch transitions, and producing uniform directional finishes.",
+        image: "/images/Surface%20Conditioning%20Products/DK-310_waterproof_paper.png",
+        badge: "Uniform Finish",
       },
       {
         id: "polishing-finishing",
         title: "Polishing & Finishing Products",
         description:
-          "High-density felt bobs, buffing wheels, and ultra-fine polishing materials for mirror-finish metalwork and medical/food-grade equipment.",
-        image: "/images/category-polishing-products.jpg",
+          "High-density unitized wheels, non-woven pads, and fine polishing materials for mirror-finish metalwork and sanitary equipment.",
+        image: "/images/Polishing%20Products/durashine_non_woven_polishing_wheels.png",
         badge: "Mirror Polish",
       },
     ],
@@ -144,7 +144,7 @@ export const brandFamilies: BrandInfo[] = [
       "Resilient bonded abrasives engineered for aggressive weld removal, heavy foundry snagging, beveling, and demanding metal dressing.",
     overview: [
       "PreAb is built for the most arduous material-removal demands in heavy manufacturing, foundries, shipyards, and structural fabrication.",
-      "Combining high-strength fiberglass reinforcing layers with tough, impact-resistant abrasive grains, PreAb depressed-center wheels withstand high contact pressures while dampening operator vibration.",
+      "Combining high-strength fiberglass reinforcing layers with tough, impact-resistant abrasive grains, PreAb grinding wheels withstand high contact pressures while dampening operator vibration.",
       "The formulation promotes controlled grain shedding, preventing wheel glazing and sustaining maximum removal rate from the first pass to wheel discard."
     ],
     specialty: [
@@ -153,14 +153,14 @@ export const brandFamilies: BrandInfo[] = [
       "Specialised Heavy Grinding Tools",
     ],
     heroImage: "/images/Grinding%20Wheels/preab_disc_grinding_wheels.png",
-    accentColor: "#1a3366",
+    accentColor: "#162b4d",
     categories: [
       {
         id: "depressed-center",
         title: "Depressed-Center Grinding Wheels",
         description:
-          "Heavy-gauge (6.0mm - 7.0mm) Type 27 wheels built for aggressive weld bead leveling, root-pass slag dressing, and heavy plate beveling.",
-        image: "/images/product-hd-grinding.jpg",
+          "Heavy-gauge wheels built for aggressive weld bead leveling, root-pass slag dressing, and heavy plate beveling.",
+        image: "/images/Grinding%20Wheels/preab_resin_bonded_grinding_wheels.png",
         badge: "High Stock Removal",
       },
       {
@@ -168,15 +168,15 @@ export const brandFamilies: BrandInfo[] = [
         title: "Bonded Abrasive Grinding Products",
         description:
           "Multi-layered resinoid-bonded abrasive discs providing balanced wheel rotation, thermal resistance, and durability under high working loads.",
-        image: "/images/category-grinding-wheels.jpg",
+        image: "/images/Grinding%20Wheels/preab_disc_grinding_wheels.png",
         badge: "Reinforced Bond",
       },
       {
         id: "specialised-grinding",
         title: "Specialised Grinding Products",
         description:
-          "Mounted points, abrasive stones, and heavy snagging wheels for foundry gate removal, casting dressing, and tight contour repairs.",
-        image: "/images/category-specialised-abrasives.jpg",
+          "Precision tool-room wheels, cylindrical grinders, and heavy snagging wheels for foundry dressing and close-tolerance machining.",
+        image: "/images/Grinding%20Wheels/preab_tool_room_grinding_wheels.png",
         badge: "Foundry & Tooling",
       },
     ],

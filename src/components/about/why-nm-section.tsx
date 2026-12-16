@@ -5,7 +5,7 @@ import { aboutPillars } from "@/data/about";
 
 export function WhyNMSection() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-background-alt scroll-mt-18">
+    <section className="py-16 sm:py-22 lg:py-26 bg-background-alt scroll-mt-18">
       <Container size="wide">
         <SectionHeading
           badge="Our Value"
@@ -14,22 +14,30 @@ export function WhyNMSection() {
           align="center"
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto items-stretch">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6 max-w-6xl mx-auto items-stretch">
           {aboutPillars.map((pillar, index) => {
-            const isLast = index === aboutPillars.length - 1;
+            const spanClass =
+              index < 3
+                ? "lg:col-span-2"
+                : index === 3
+                ? "lg:col-span-3"
+                : "sm:col-span-2 lg:col-span-3";
 
             return (
               <div
                 key={pillar.title}
-                className={`flex flex-col justify-between rounded-xl border border-border bg-white p-6 sm:p-8 shadow-xs transition-shadow hover:shadow-md ${
-                  isLast ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+                className={`group flex flex-col justify-between rounded-2xl border border-border/90 bg-white p-7 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-lg)] ${spanClass}`}
               >
                 <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                    <CheckCircle2 className="h-6 w-6" />
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs font-bold text-text-muted/70">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-foreground">
+                  <h3 className="mt-5 font-heading text-lg font-bold text-foreground">
                     {pillar.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-text-secondary">

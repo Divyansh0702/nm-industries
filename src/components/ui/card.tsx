@@ -3,23 +3,20 @@ import { cn } from "@/lib/utils";
 /* ============================================
    Card Component
    ============================================
-   A flexible surface component for content blocks,
+   A modern precision surface for content blocks,
    product previews, feature highlights, etc.
    ============================================ */
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Visual style of the card */
   variant?: "default" | "outlined" | "elevated";
-  /** Whether the card has hover effects */
   interactive?: boolean;
-  /** Removes default padding */
   noPadding?: boolean;
 }
 
 const variantStyles: Record<NonNullable<CardProps["variant"]>, string> = {
-  default: "bg-surface border border-border-light",
-  outlined: "bg-surface border border-border",
-  elevated: "bg-surface shadow-md",
+  default: "bg-surface border border-border-light shadow-[var(--shadow-sm)]",
+  outlined: "bg-surface border border-border shadow-[var(--shadow-sm)]",
+  elevated: "bg-surface border border-border-light shadow-[var(--shadow-md)]",
 };
 
 export function Card({
@@ -33,10 +30,11 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg overflow-hidden",
-        "transition-shadow duration-[var(--transition-base)]",
+        "rounded-2xl overflow-hidden",
+        "transition-all duration-[var(--transition-base)]",
         variantStyles[variant],
-        interactive && "hover:shadow-lg cursor-pointer",
+        interactive &&
+          "hover:-translate-y-1 hover:border-primary/30 hover:shadow-[var(--shadow-lg)] cursor-pointer",
         !noPadding && "p-5 md:p-6",
         className
       )}
@@ -62,7 +60,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-lg font-semibold text-foreground", className)}
+      className={cn("font-heading text-lg font-bold text-foreground", className)}
       {...props}
     />
   );
@@ -74,7 +72,7 @@ export function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm text-text-secondary", className)}
+      className={cn("text-sm text-text-secondary leading-relaxed", className)}
       {...props}
     />
   );

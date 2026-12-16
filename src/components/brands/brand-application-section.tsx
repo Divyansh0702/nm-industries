@@ -9,7 +9,7 @@ interface BrandApplicationSectionProps {
 
 export function BrandApplicationSection({ brand }: BrandApplicationSectionProps) {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-background-alt scroll-mt-18">
+    <section className="py-16 sm:py-22 lg:py-26 bg-white scroll-mt-18">
       <Container size="wide">
         <SectionHeading
           badge="Industrial Uses"
@@ -22,7 +22,7 @@ export function BrandApplicationSection({ brand }: BrandApplicationSectionProps)
           {brand.applications.map((app, index) => (
             <div
               key={index}
-              className="flex items-start gap-3.5 rounded-lg border border-border bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+              className="flex items-start gap-3.5 rounded-2xl border border-border/90 bg-surface-subtle/50 p-5 shadow-[var(--shadow-sm)] transition-all hover:border-primary/35 hover:bg-white hover:shadow-[var(--shadow-md)]"
             >
               <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
               <span className="text-sm font-semibold text-foreground leading-snug">

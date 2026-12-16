@@ -7,24 +7,25 @@ import { featuredProducts } from "@/data/products";
 
 export function FeaturedProductsSection() {
   return (
-    <section id="featured-products" className="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-18">
+    <section id="featured-products" className="py-16 sm:py-22 lg:py-26 bg-white scroll-mt-18">
       <Container size="wide">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 md:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-14">
           <div>
-            <span className="mb-3 inline-block rounded-md bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+            <span className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-accent/8 border border-accent/20 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Selected Catalogue
             </span>
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
               Featured Industrial Products
             </h2>
-            <p className="mt-3 max-w-2xl text-base text-text-secondary">
+            <p className="mt-3 max-w-2xl text-base text-text-secondary md:text-lg leading-relaxed">
               Proven high-demand abrasive products from our Dura-Kut, Dura-Shine, and PreAb product families.
             </p>
           </div>
 
-          <div className="mt-5 md:mt-0">
+          <div className="shrink-0">
             <Link href="/products">
-              <Button variant="outline" size="sm" className="font-semibold">
+              <Button variant="outline" size="md" className="font-bold">
                 <span>View Full Catalogue</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>

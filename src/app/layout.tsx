@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
 
 /* ============================================
    Root Metadata
-   ============================================
-   Foundation metadata structure.
-   SEO-specific metadata will be added in later phases.
    ============================================ */
 export const metadata: Metadata = {
   title: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-background text-foreground font-sans">
+      <body className="flex min-h-full flex-col bg-background text-foreground font-sans selection:bg-primary selection:text-white">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

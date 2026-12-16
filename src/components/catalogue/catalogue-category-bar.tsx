@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ProductCategory } from "@/types";
+import { cn } from "@/lib/utils";
 
 interface CatalogueCategoryBarProps {
   categories: ProductCategory[];
@@ -14,6 +15,9 @@ export function CatalogueCategoryBar({
   selectedCategory,
   onSelectCategory,
 }: CatalogueCategoryBarProps) {
+  const pillBase =
+    "rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-all duration-150 cursor-pointer whitespace-nowrap";
+
   return (
     <div className="w-full overflow-x-auto pb-2 scrollbar-none">
       <div className="flex items-center gap-2 min-w-max">
@@ -21,18 +25,22 @@ export function CatalogueCategoryBar({
           <button
             type="button"
             onClick={() => onSelectCategory("")}
-            className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            className={cn(
+              pillBase,
               !selectedCategory
-                ? "bg-primary text-white shadow-xs"
-                : "bg-white border border-border text-foreground hover:bg-background-alt"
-            }`}
+                ? "bg-primary text-white shadow-sm"
+                : "border border-border bg-white text-text-secondary hover:border-primary/40 hover:bg-surface-subtle hover:text-primary"
+            )}
           >
             All Products
           </button>
         ) : (
           <Link
             href="/products"
-            className="rounded-full px-4 py-2 text-xs font-bold bg-white border border-border text-foreground hover:bg-background-alt"
+            className={cn(
+              pillBase,
+              "border border-border bg-white text-text-secondary hover:border-primary/40 hover:bg-surface-subtle hover:text-primary"
+            )}
           >
             All Products
           </Link>
@@ -47,11 +55,12 @@ export function CatalogueCategoryBar({
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.slug)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+                className={cn(
+                  pillBase,
                   isSelected
-                    ? "bg-primary text-white shadow-xs"
-                    : "bg-white border border-border text-foreground hover:bg-background-alt"
-                }`}
+                    ? "bg-primary text-white shadow-sm"
+                    : "border border-border bg-white text-text-secondary hover:border-primary/40 hover:bg-surface-subtle hover:text-primary"
+                )}
               >
                 {cat.name}
               </button>
@@ -62,11 +71,12 @@ export function CatalogueCategoryBar({
             <Link
               key={cat.id}
               href={`/products/category/${cat.slug}`}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+              className={cn(
+                pillBase,
                 isSelected
-                  ? "bg-primary text-white shadow-xs"
-                  : "bg-white border border-border text-foreground hover:bg-background-alt"
-              }`}
+                  ? "bg-primary text-white shadow-sm"
+                  : "border border-border bg-white text-text-secondary hover:border-primary/40 hover:bg-surface-subtle hover:text-primary"
+              )}
             >
               {cat.name}
             </Link>

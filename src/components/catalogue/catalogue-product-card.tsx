@@ -24,35 +24,35 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
 
   return (
     <>
-      <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-white transition-all duration-300 hover:border-primary/40 hover:shadow-lg">
+      <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-lg)]">
         <div>
-          {/* Product Image with Fixed Aspect Ratio */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+          {/* Studio Product Showcase Stage */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden studio-stage border-b border-border-light p-5">
+            <div className="pointer-events-none absolute inset-0 studio-grid-light opacity-70" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.image}
               alt={product.name}
               loading="lazy"
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              className="relative z-10 h-full w-full object-contain object-center mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
             {/* Brand Badge Top Left */}
-            <div className="absolute top-3 left-3 flex gap-1.5">
+            <div className="absolute top-3.5 left-3.5 z-20">
               <Badge
                 variant={brandBadgeVariant}
                 size="sm"
-                className="font-bold shadow-xs bg-white/95"
+                className="bg-white/95 font-bold shadow-2xs backdrop-blur-xs"
               >
                 <Tag className="mr-1 h-3 w-3 inline" />
                 {product.brand}
               </Badge>
             </div>
 
-            {/* Feature Badge Bottom Left */}
+            {/* Feature Badge Top Right */}
             {product.badge && (
-              <div className="absolute bottom-3 left-3">
-                <span className="rounded bg-black/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs shadow-xs">
+              <div className="absolute top-3.5 right-3.5 z-20">
+                <span className="inline-flex items-center rounded-full bg-primary px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-white shadow-2xs">
                   {product.badge}
                 </span>
               </div>
@@ -60,20 +60,20 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
           </div>
 
           {/* Content */}
-          <div className="p-5">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-text-muted">
-              <span>
+          <div className="p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+              <span className="truncate">
                 {product.categories?.map((category) => category.name).join(", ") ||
                   product.category}
               </span>
               {product.productType && (
-                <span className="text-[11px] font-semibold text-primary/80 lowercase first-letter:uppercase">
+                <span className="shrink-0 rounded bg-surface-subtle px-2 py-0.5 text-[10px] font-semibold text-primary/80 border border-border-light">
                   {product.productType}
                 </span>
               )}
             </div>
 
-            <h3 className="mt-2 text-base font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+            <h3 className="mt-2 font-heading text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary line-clamp-2">
               {product.name}
             </h3>
 
@@ -84,8 +84,8 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
         </div>
 
         {/* Action Buttons: View Details & Enquire (Redirects to /contact) */}
-        <div className="p-5 pt-0 border-t border-border-light mt-4">
-          <div className="grid grid-cols-2 gap-2 pt-4">
+        <div className="mt-auto border-t border-border-light bg-surface-subtle/40 p-4 sm:px-6">
+          <div className="grid grid-cols-2 gap-2.5">
             <Button
               type="button"
               variant="outline"
@@ -94,7 +94,7 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
               className="w-full justify-center text-xs font-bold"
             >
               <Eye className="h-3.5 w-3.5" />
-              <span>View Details</span>
+              <span>Details</span>
             </Button>
 
             <Link
@@ -105,7 +105,7 @@ export function CatalogueProductCard({ product }: CatalogueProductCardProps) {
                 type="button"
                 variant="accent"
                 size="sm"
-                className="w-full justify-center text-xs font-bold shadow-xs"
+                className="w-full justify-center text-xs font-bold"
               >
                 <PhoneCall className="h-3.5 w-3.5" />
                 <span>Enquire</span>
