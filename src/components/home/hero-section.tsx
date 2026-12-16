@@ -102,7 +102,7 @@ export function HeroSection() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/hero-industrial.jpg"
+                    src="/images/Hero%20Section/industrial_metal_cutting.jpg"
                     alt="Industrial metal cutting and precision grinding with abrasive wheel"
                     className="h-full w-full object-cover object-center"
                   />
