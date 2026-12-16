@@ -11,7 +11,7 @@ import "./globals.css";
    ============================================ */
 export const metadata: Metadata = {
   title: {
-    default: "NM Industries — Industrial Abrasives & Tools",
+    default: "NM Industries Nexus Mechanism — Industrial Abrasives & Tools",
     template: "%s | NM Industries",
   },
   description:
