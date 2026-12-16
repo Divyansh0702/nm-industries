@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | NM Industries",
   },
   description:
-    "NM Industries is a leading manufacturer of premium industrial abrasives, cutting discs, grinding wheels, and professional tools.",
+    "NM Industries Nexus Mechanism — Abrasives & Power Tools deals in a wide range of abrasive products, including cutting wheels, grinding wheels, and power tool accessories for industrial, commercial, and workshop applications. We cater to retailers, dealers, fabricators, contractors, and industrial customers with a focus on quality products, competitive pricing, and reliable service. Our products are suitable for metalworking, fabrication, construction, and general industrial requirements. We believe in building long-term business relationships through consistent quality, customer satisfaction, and a commitment to understanding our customers’ needs. For cutting wheels, grinding wheels, and other abrasive products.",
 };
 
 /* ============================================
